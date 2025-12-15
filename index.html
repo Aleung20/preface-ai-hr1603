@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preface HR Assistant</title>
+  
+  <!-- n8n Chat Styles -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  
+  <style>
+    /* Ensure full-page layout for fullscreen mode */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f9fafb;
+    }
+    
+    #n8n-chat {
+      width: 100%;
+      height: 100%;
+    }
+    
+    /* Customization via CSS Variables - Preface Branding */
+    :root {
+      /* Primary brand color (adjust to Preface's brand - using a professional blue as example) */
+      --chat--color--primary: #0052cc;           /* Preface primary blue */
+      --chat--color--primary-shade-50: #0047b3;
+      --chat--color--primary--shade-100: #003d99;
+      
+      /* Secondary/accent color */
+      --chat--color--secondary: #00a3bf;         /* Teal accent */
+      --chat--color-secondary-shade-50: #0090a8;
+      
+      /* Neutrals */
+      --chat--color-white: #ffffff;
+      --chat--color-light: #f2f4f8;
+      --chat--color-light-shade-50: #e6e9f1;
+      --chat--color-medium: #d2d4d9;
+      --chat--color-dark: #101330;
+      
+      /* Header */
+      --chat--header--background: var(--chat--color--primary);
+      --chat--header--color: var(--chat--color-white);
+      
+      /* User messages (right side) */
+      --chat--message--user--background: var(--chat--color--primary);
+      --chat--message--user--color: var(--chat--color-white);
+      
+      /* Bot messages (left side) */
+      --chat--message--bot--background: var(--chat--color-white);
+      --chat--message--bot--color: var(--chat--color-dark);
+      
+      /* Toggle button (in window mode - not used here but defined) */
+      --chat--toggle--background: var(--chat--color--primary);
+      --chat--toggle--size: 64px;
+      
+      /* General */
+      --chat--border-radius: 12px;
+      --chat--spacing: 1.25rem;
+      --chat--message--border-radius: 16px;
+      --chat--message-line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Container for the fullscreen chat -->
+  <div id="n8n-chat"></div>
+
+  <!-- n8n Chat Script -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      // REQUIRED: Will be replaced with your actual n8n webhook URL
+      webhookUrl: 'https://aleung22.app.n8n.cloud/webhook/867d666a-da20-4b2d-afbf-0d15a6120bbe/chat',
+
+      // Full-page mode
+      mode: 'fullscreen',
+
+      // Target the full-page container
+      target: '#n8n-chat',
+
+      // Enable streaming if your n8n workflow supports it (recommended for better UX)
+      enableStreaming: true,
+
+      // Show a welcome screen with custom messages
+      showWelcomeScreen: true,
+
+      // Custom initial/welcome messages for Preface HR Assistant
+      initialMessages: [
+        'Hello! 👋',
+        'I am the Preface HR Assistant.',
+        'I can help you with questions about company policies, benefits, leave requests, payroll, onboarding, and more.',
+        'How can I assist you today?'
+      ],
+
+      // Custom i18n strings (English only supported)
+      i18n: {
+        en: {
+          title: 'Preface HR Assistant',
+          subtitle: 'Your friendly guide to HR policies and support',
+          footer: 'Confidential • For Preface employees only',
+          getStarted: 'Start chatting',
+          inputPlaceholder: 'Ask about HR policies, benefits, leave...'
+        }
+      },
+
+      // Load previous session (useful for ongoing conversations)
+      loadPreviousSession: true,
+
+      // Optional: Allow file uploads (e.g., for submitting documents)
+      // allowFileUploads: false,  // Set to true if needed in your workflow
+      // allowedFilesMimeTypes: 'image/*,application/pdf',
+
+      // Optional: Additional metadata (e.g., for identifying user if integrated later)
+      // metadata: { department: 'HR' }
+    });
+  </script>
+</body>
+</html>
